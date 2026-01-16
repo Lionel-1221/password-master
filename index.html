@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安全、易用的在线密码生成器，帮助您快速生成强密码">
+    <title>密码生成器 - Password Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 密码生成器</h1>
+            <p class="subtitle">安全、快速、易用的密码生成工具</p>
+        </header>
+
+        <main>
+            <!-- 密码显示区域 -->
+            <div class="password-display-section">
+                <div class="password-display-wrapper">
+                    <input 
+                        type="text" 
+                        id="passwordDisplay" 
+                        class="password-display" 
+                        readonly 
+                        placeholder="点击生成按钮创建密码"
+                    >
+                    <button 
+                        id="toggleVisibility" 
+                        class="icon-btn" 
+                        aria-label="切换密码可见性"
+                        title="显示/隐藏密码"
+                    >
+                        <span id="visibilityIcon">👁️</span>
+                    </button>
+                    <button 
+                        id="copyBtn" 
+                        class="icon-btn copy-btn" 
+                        aria-label="复制密码"
+                        title="复制密码"
+                    >
+                        <span id="copyIcon">📋</span>
+                    </button>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-label">密码强度：</div>
+                    <div class="strength-bar">
+                        <div id="strengthBar" class="strength-fill"></div>
+                    </div>
+                    <div id="strengthText" class="strength-text">-</div>
+                </div>
+                <div id="copyMessage" class="copy-message">已复制到剪贴板！</div>
+            </div>
+
+            <!-- 配置区域 -->
+            <div class="config-section">
+                <div class="config-group">
+                    <label class="config-label">
+                        <span>密码长度</span>
+                        <span id="lengthValue" class="length-value">16</span>
+                    </label>
+                    <input 
+                        type="range" 
+                        id="lengthSlider" 
+                        class="slider" 
+                        min="8" 
+                        max="128" 
+                        value="16"
+                    >
+                    <div class="slider-labels">
+                        <span>8</span>
+                        <span>128</span>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="includeUppercase" 
+                                class="checkbox" 
+                                checked
+                            >
+                            <span>大写字母 (A-Z)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="includeLowercase" 
+                                class="checkbox" 
+                                checked
+                            >
+                            <span>小写字母 (a-z)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="includeNumbers" 
+                                class="checkbox" 
+                                checked
+                            >
+                            <span>数字 (0-9)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="includeSymbols" 
+                                class="checkbox" 
+                                checked
+                            >
+                            <span>特殊字符 (!@#$%...)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <label class="checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            id="excludeSimilar" 
+                            class="checkbox"
+                        >
+                        <span>排除相似字符 (0, O, l, I, 1)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="action-section">
+                <button id="generateBtn" class="btn btn-primary">生成密码</button>
+                <button id="generateMultipleBtn" class="btn btn-secondary">批量生成</button>
+            </div>
+
+            <!-- 批量生成区域 -->
+            <div id="multipleSection" class="multiple-section hidden">
+                <div class="multiple-header">
+                    <label class="config-label">
+                        <span>生成数量</span>
+                        <input 
+                            type="number" 
+                            id="multipleCount" 
+                            class="number-input" 
+                            min="2" 
+                            max="50" 
+                            value="5"
+                        >
+                    </label>
+                </div>
+                <div id="multiplePasswords" class="multiple-passwords"></div>
+                <button id="copyAllBtn" class="btn btn-secondary">复制全部</button>
+            </div>
+
+            <!-- 使用说明 -->
+            <div class="info-section">
+                <details class="info-card">
+                    <summary>💡 使用说明</summary>
+                    <div class="info-content">
+                        <h3>密码安全建议</h3>
+                        <ul>
+                            <li>使用至少12个字符的密码</li>
+                            <li>包含大小写字母、数字和特殊字符</li>
+                            <li>不要重复使用相同密码</li>
+                            <li>定期更换密码</li>
+                            <li>使用密码管理器保存密码</li>
+                        </ul>
+                        <h3>关于本工具</h3>
+                        <ul>
+                            <li>所有密码在您的浏览器本地生成，不会上传到服务器</li>
+                            <li>使用加密安全的随机数生成器</li>
+                            <li>不会收集或存储任何数据</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2024 Password Master | 安全、隐私、免费</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
