@@ -348,12 +348,12 @@ header h1 {
 }
 
 .btn-primary {
-    background: var(--primary-color);
-    color: white;
+    background: #fbbf24;
+    color: #1e293b;
 }
 
 .btn-primary:hover {
-    background: var(--primary-hover);
+    background: #f59e0b;
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
 }
